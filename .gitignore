@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Generated reports (leading slash keeps hexcore/reports/ tracked)
+/reports/
+
+# Firmware samples may be private or copyrighted
+*.bin
+*.elf
+*.hex
