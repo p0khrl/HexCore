@@ -51,7 +51,3 @@ python -m pytest
 
 Only analyze devices and firmware that you own or have explicit permission
 to examine.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
