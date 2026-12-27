@@ -2,8 +2,8 @@
 
 A toolkit for hardware and firmware security research.
 
-> **Status: early development (v0.1.0).** Only the command-line foundation
-> works. No device or firmware analysis is implemented yet.
+> **Status: early development (v0.3.0).** Serial port listing, file hashing
+> and basic format detection work. Not tested with real boards.
 
 ## Requirements
 
@@ -39,6 +39,9 @@ python -m pip install -e ".[dev]"
 hexcore              # welcome screen
 hexcore --help
 hexcore --version
+hexcore device list  # serial ports
+hexcore firmware hash firmware.bin
+hexcore firmware info firmware.bin
 ```
 
 ## Testing

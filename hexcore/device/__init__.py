@@ -1,1 +1,1 @@
-"""Device Inspector (planned, not implemented yet)."""
+"""Device Inspector."""

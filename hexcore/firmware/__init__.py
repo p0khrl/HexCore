@@ -1,1 +1,1 @@
-"""Firmware Analyzer (planned, not implemented yet)."""
+"""Firmware Analyzer."""

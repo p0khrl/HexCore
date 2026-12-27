@@ -6,8 +6,8 @@ from hexcore import __version__
 ACCENT = "#00E5A0"
 
 MODULES = {
-    "Device Inspector": "planned",
-    "Firmware Analyzer": "planned",
+    "Device Inspector": "in progress",
+    "Firmware Analyzer": "in progress",
     "Protocol Explorer": "planned",
     "Security Auditor": "planned",
     "Report Generator": "planned",
