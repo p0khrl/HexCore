@@ -23,7 +23,7 @@ def test_version_matches_package():
 def test_no_arguments_shows_welcome_screen():
     result = runner.invoke(app, [])
     assert result.exit_code == 0
-    assert "HEXCORE" in result.output
+    assert "hexcore" in result.output
     assert "Firmware Analyzer" in result.output
 
 

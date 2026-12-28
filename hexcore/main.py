@@ -9,6 +9,9 @@ from hexcore import __version__
 from hexcore.core.console import show_welcome
 from hexcore.device.serial_info import get_serial_ports
 from hexcore.firmware.analyzer import detect_format, sha256_file
+from hexcore.firmware.elf import read_elf_header
+from hexcore.firmware.strings import extract_strings
+from hexcore.reports.json_report import write_json_report
 
 app = typer.Typer(name="hexcore", add_completion=False)
 device_app = typer.Typer(help="Inspect connected serial devices.", no_args_is_help=True)
@@ -76,17 +79,46 @@ def hash_firmware(path: Path = FirmwareFile) -> None:
 
 
 @firmware_app.command("info")
-def firmware_info(path: Path = FirmwareFile) -> None:
-    """Show file size, format and SHA-256."""
+def firmware_info(
+    path: Path = FirmwareFile,
+    json_file: Path = typer.Option(None, "--json", help="Save a JSON report."),
+) -> None:
+    """Show file size, format, SHA-256 and ELF details."""
     try:
-        size = path.stat().st_size
-        file_format = detect_format(path)
-        digest = sha256_file(path)
+        data = {
+            "file": path.name,
+            "size": path.stat().st_size,
+            "format": detect_format(path),
+            "sha256": sha256_file(path),
+        }
+        if data["format"] == "ELF":
+            data.update(read_elf_header(path) or {"elf_header": "could not parse"})
+        if json_file:
+            write_json_report(data, json_file)
+    except FileExistsError:
+        typer.echo(f"{json_file} already exists. Choose another name.", err=True)
+        raise typer.Exit(code=1)
+    except OSError as error:
+        typer.echo(f"File error: {error}", err=True)
+        raise typer.Exit(code=1)
+
+    for key, value in data.items():
+        typer.echo(f"{key}: {value}")
+
+
+@firmware_app.command("strings")
+def firmware_strings(
+    path: Path = FirmwareFile,
+    min_length: int = typer.Option(4, "--min", min=1, help="Shortest string."),
+    limit: int = typer.Option(50, "--limit", min=1, help="Most lines to show."),
+) -> None:
+    """Show readable ASCII text found in a file."""
+    try:
+        found = extract_strings(path, min_length)
     except OSError as error:
         typer.echo(f"Could not read file: {error}", err=True)
         raise typer.Exit(code=1)
 
-    typer.echo(f"File:    {path.name}")
-    typer.echo(f"Size:    {size} bytes")
-    typer.echo(f"Format:  {file_format}")
-    typer.echo(f"SHA-256: {digest}")
+    for text in found[:limit]:
+        typer.echo(text)
+    typer.echo(f"Showing {min(limit, len(found))} of {len(found)} strings.")

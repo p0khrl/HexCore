@@ -1,1 +1,1 @@
-"""Report Generator (planned, not implemented yet)."""
+"""Report Generator."""

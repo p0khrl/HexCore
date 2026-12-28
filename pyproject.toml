@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 # "hexcore" is already taken on PyPI, so the package name differs from the command.
 name = "hexcore-security"
-version = "0.3.0"
+version = "0.5.0"
 description = "Hardware and firmware security research platform"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,6 +17,7 @@ dependencies = [
     "rich>=13",
     "pyserial>=3.5",
     "intelhex>=2.3",
+    "pyelftools>=0.30",
 ]
 
 [project.optional-dependencies]

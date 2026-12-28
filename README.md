@@ -2,8 +2,8 @@
 
 A toolkit for hardware and firmware security research.
 
-> **Status: early development (v0.3.0).** Serial port listing, file hashing
-> and basic format detection work. Not tested with real boards.
+> **Status: early development (v0.5.0).** Serial port listing, firmware info,
+> strings and JSON reports work. Not tested with real boards.
 
 ## Requirements
 
@@ -41,7 +41,8 @@ hexcore --help
 hexcore --version
 hexcore device list  # serial ports
 hexcore firmware hash firmware.bin
-hexcore firmware info firmware.bin
+hexcore firmware info firmware.bin --json report.json
+hexcore firmware strings firmware.bin
 ```
 
 ## Testing
