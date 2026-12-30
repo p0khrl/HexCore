@@ -1,1 +1,1 @@
-"""Security Auditor (planned, not implemented yet)."""
+"""Security Auditor."""

@@ -5,7 +5,7 @@ from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
 
-from hexcore import __version__
+from hexcore import __version__, commands
 from hexcore.core.console import show_welcome
 from hexcore.device.serial_info import get_serial_ports
 from hexcore.firmware.analyzer import detect_format, sha256_file
@@ -122,3 +122,8 @@ def firmware_strings(
     for text in found[:limit]:
         typer.echo(text)
     typer.echo(f"Showing {min(limit, len(found))} of {len(found)} strings.")
+
+
+app.command("audit")(commands.audit)
+app.add_typer(commands.protocol_app, name="protocol")
+app.add_typer(commands.notebook_app, name="notebook")

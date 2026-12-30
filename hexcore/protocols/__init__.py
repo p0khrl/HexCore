@@ -1,1 +1,1 @@
-"""Protocol Explorer (planned, not implemented yet)."""
+"""Protocol Explorer."""

@@ -2,48 +2,39 @@
 
 A toolkit for hardware and firmware security research.
 
-> **Status: early development (v0.5.0).** Serial port listing, firmware info,
-> strings and JSON reports work. Not tested with real boards.
+Serial device listing has not been tested with a real ESP32 or Arduino board.
 
-## Requirements
-
-- Python 3.10 or newer
-- Windows or Linux
-
-## Installation
+## Install
 
 ```bash
-git clone https://github.com/p0khrl/HEXCORE.git
-cd HEXCORE
-```
-
-Linux:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/p0khrl/HexCore.git
+cd HexCore
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 ```
 
-Windows (PowerShell):
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-```
-
-## Usage
+## Commands
 
 ```bash
-hexcore              # welcome screen
-hexcore --help
-hexcore --version
-hexcore device list  # serial ports
-hexcore firmware hash firmware.bin
-hexcore firmware info firmware.bin --json report.json
+hexcore device list
+hexcore firmware info firmware.bin --json info.json
 hexcore firmware strings firmware.bin
+hexcore audit firmware.bin --text report.txt
+hexcore protocol info uart
+hexcore protocol uart-frame 0x41
+hexcore protocol i2c-address 0xA0
+hexcore protocol spi-mode 0
+hexcore notebook add "Found a UART header"
+hexcore notebook list
+hexcore notebook export notes.md
 ```
+
+## Limitations
+
+- Audit results are pattern matches, not confirmed vulnerabilities.
+- Compressed or encrypted firmware is not unpacked.
+- Only ASCII strings are searched.
 
 ## Testing
 
@@ -51,7 +42,8 @@ hexcore firmware strings firmware.bin
 python -m pytest
 ```
 
-## Responsible use
+Only analyze devices and firmware you own or are authorized to examine.
 
-Only analyze devices and firmware that you own or have explicit permission
-to examine.
+## License
+
+MIT
